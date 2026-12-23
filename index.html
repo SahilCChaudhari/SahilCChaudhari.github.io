@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,650;1,6..72,500;1,6..72,650&family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet"/>
 <style>
-:root{--cream:#f7f2e7;--paper:#fffdf7;--parch:#efe6d4;--ink:#16202e;--muted:#5a6878;--pine:#0e4a5a;--pine2:#14707e;--lake:#39c2d7;--cyan:#39c2d7;--navy:#0b1a2e;--amber:#d97c1e;--amber2:#f0a13c;--brick:#c2412f;--line:#ddd0ba;--shadow:0 24px 60px rgba(4,14,28,.4)}
+:root{--cream:#f4f8fb;--paper:#ffffff;--parch:#e8f1f6;--ink:#132a3f;--muted:#4d6478;--pine:#0e5a74;--pine2:#12809c;--lake:#1499b8;--cyan:#0b7d99;--navy:#0b1a2e;--amber:#c2610f;--amber2:#e8932e;--brick:#b23a2a;--line:#d3e2ec;--shadow:0 24px 60px rgba(19,58,86,.22)}
 *{box-sizing:border-box}html,body{height:100%}
 body{margin:0;overflow:hidden;background:var(--cream);color:var(--ink);font-family:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
 button{font-family:inherit;cursor:pointer;color:inherit}a{color:inherit}
@@ -350,6 +350,99 @@ body.lab-awake .hotspot:not(.start)::after{animation:pulse 3.2s infinite}
   .picker{padding:48px 18px 56px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ===== Light lab theme ===== */
+body{background:#eef5f9;color:var(--ink)}
+::selection{background:#bfe3f2}
+.topbar{background:rgba(255,255,255,.93);border-bottom:1px solid var(--line);box-shadow:0 6px 24px rgba(19,58,86,.08)}
+.topbar button,.topbar a{background:#fff;border-color:#c7dbe8;color:var(--ink)}
+.topbar button:hover,.topbar a:hover{background:var(--pine);border-color:var(--pine);color:#fff}
+.mini-nav b{color:var(--amber)}
+.topbar .resume-link{background:var(--amber);border-color:var(--amber);color:#fff}
+.topbar .resume-link:hover{background:var(--brick);border-color:var(--brick)}
+.entry{color:var(--ink);background:radial-gradient(820px 460px at 88% -8%,rgba(232,147,46,.18),transparent 62%),radial-gradient(700px 480px at -10% 30%,rgba(20,153,184,.14),transparent 60%),linear-gradient(180deg,#f8fcfe 0%,#edf5fa 58%,#e3eff6 100%)}
+.status{color:var(--cyan)}
+.role span{color:var(--muted)}
+.stack-line{color:#0b6b7d}
+.avail{background:#e0f2f8;border-color:#9fd3e4;color:#0b556e}
+.terminal{background:#10283f;border-color:#2a4d6e;color:#a5e8f5;box-shadow:0 10px 24px rgba(16,40,63,.18)}
+.hero-chips li{color:var(--ink);border-color:#c7dbe8;background:#fff}
+.door.primary{background:linear-gradient(135deg,#0f6f9f,#0e5a74);border-color:#0e5a74;box-shadow:0 14px 32px rgba(14,90,116,.28)}
+.door.primary:hover{background:linear-gradient(135deg,#0c5a82,#0a465c);border-color:#0a465c}
+.door.secondary{background:#fff;border-color:#9fd3e4;color:var(--ink);box-shadow:0 10px 26px rgba(19,58,86,.10)}
+.door.secondary:hover{background:#e8f5fa;border-color:var(--lake)}
+.door.secondary span{color:var(--muted)}
+.proof-label{color:var(--cyan)}
+.proof-card{border:1px solid var(--line);box-shadow:0 16px 36px rgba(19,58,86,.12)}
+.proof-card .pk{color:#a6530d}
+.proof-card .chips li{background:#f0f7fb}
+.scene{background:linear-gradient(rgba(20,120,160,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(20,120,160,.055) 1px,transparent 1px),linear-gradient(180deg,#f2f8fc 0%,#e6f1f7 55%,#dbeaf3 100%);background-size:44px 44px,44px 44px,100% 100%}
+.lab-head{background:rgba(255,255,255,.9);border-color:var(--line);color:var(--ink);box-shadow:0 16px 36px rgba(19,58,86,.14)}
+.lab-head h2 em{color:var(--amber)}
+.lab-head p{color:var(--ink)}
+.lab-head small{color:var(--muted)}
+.lab-head .tour-open{background:#fff;border-color:var(--ink);color:var(--ink)}
+.index{background:rgba(255,255,255,.97);box-shadow:0 18px 40px rgba(19,58,86,.16)}
+.index button:hover,.index button.hot{background:#e8f3f9}
+.hotspot .pin{border-color:#fff;box-shadow:0 4px 12px rgba(19,58,86,.35)}
+.hotspot .tag{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 6px 16px rgba(19,58,86,.18)}
+.hotspot.start .tag{background:var(--amber2);color:#2a1a05;border-color:var(--amber2)}
+.quip{background:#fff}
+.picker{background:radial-gradient(900px 520px at 50% -10%,#dff1f8,#eef5f9 65%);color:var(--ink)}
+.picker h2 em{color:var(--amber)}
+.picker p{color:var(--muted)}
+.cursor-opt{color:var(--ink)}
+.cursor-opt:hover{background:#e0f2f8}
+.cursor-opt[aria-pressed="true"]{border-color:var(--amber2);background:rgba(232,147,46,.14)}
+.egg-hint{color:#a6530d}
+.footer-links a,.footer-links button{border-color:#9fd3e4;color:var(--ink);background:#fff}
+.footer-links a:hover,.footer-links button:hover{background:var(--amber);border-color:var(--amber);color:#fff}
+.overlay{background:rgba(18,42,63,.45)}
+.modal{background:#fbfdff}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.primary{background:var(--amber);border-color:var(--amber)}
+.chips li{background:#f0f7fb}
+.stat,.job,.toolkit{background:#fff}
+.date-pill{background:#e8f1f6;border-color:#b8d2e2}
+.skill-chip{background:#f4f9fc}
+.skill-note{background:#e8f3f9}
+.gh-panel{background:linear-gradient(135deg,#e0f2f8,#eef6fb);color:var(--ink);border:1px solid var(--line)}
+.gh-panel p{color:var(--muted)}
+/* Projects: light blueprint */
+.modal.blueprint{background:#eef6fb;color:var(--ink)}
+.modal.blueprint .lede{color:var(--muted)}
+.modal.blueprint .kicker{color:var(--amber)}
+.bp-grid{background-image:linear-gradient(rgba(14,90,116,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(14,90,116,.09) 1px,transparent 1px)}
+.tabs button{border-color:#9fc3d8;background:#fff;color:var(--ink)}
+.tabs button:hover{border-color:var(--lake)}
+.tabs button[aria-selected="true"]{background:var(--pine);border-color:var(--pine);color:#fff}
+.proj p,.proj li{color:var(--muted)}
+.proj p strong,.proj li strong{color:var(--ink)}
+.modal.blueprint .chips li{background:#fff;border-color:var(--line);color:var(--pine)}
+.demo{background:rgba(255,255,255,.88);border-color:#9fc3d8;box-shadow:0 12px 28px rgba(19,58,86,.10)}
+.demo h4{color:#a6530d}
+.demo-btn.ghost{border-color:#7fa8c4;color:var(--ink);background:#fff}
+.demo-btn.ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.demo-out{color:#8a4a08}
+.item-btn{background:#fff;border-color:#b8d2e2;color:var(--ink)}
+.item-btn:hover{border-color:var(--amber2);background:#fdf3e3}
+.proj-nav{border-top-color:#b8d2e2}
+.proj-nav .count{color:var(--muted)}
+select.tool{background:#fff;color:var(--ink);border-color:#9fc3d8}
+/* Wallet + magazine */
+.wallet{background:linear-gradient(140deg,#dbeef6,#eef6fb 60%,#e2f0f7);box-shadow:inset 0 0 0 2px rgba(255,255,255,.7),0 18px 40px rgba(19,58,86,.16)}
+.wallet-id{background:#fff}
+.copy-note{color:var(--brick);font-weight:600}
+.wcard{box-shadow:0 8px 18px rgba(19,58,86,.14)}
+.mag-spread{background:#fff}
+.notebook{background-color:#fff}
+.doodle{background:rgba(232,243,249,.9);border-color:#b8d2e2}
+.tour{background:rgba(18,42,63,.25)}
+.tour-card{background:#fff}
+.small-btn{background:#fff}
+.small-btn:hover{background:var(--ink);color:#fff}
+.pill-btn,.round-btn{background:#fff}
+.pill-btn:hover{background:var(--ink);color:#fff}
 </style>
 </head>
 <body>
@@ -418,36 +511,36 @@ body.lab-awake .hotspot:not(.start)::after{animation:pulse 3.2s infinite}
 
 <main class="scene" id="lab" aria-label="Sahil Chaudhari portfolio scene">
   <svg class="scene-bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4a73"/><stop offset=".55" stop-color="#c96f3b"/><stop offset="1" stop-color="#f0a13c"/></linearGradient></defs>
-    <g stroke="#39c2d7" stroke-width="2" fill="none" opacity=".22">
+    <defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8dcf2"/><stop offset=".55" stop-color="#7fc7e8"/><stop offset="1" stop-color="#ffe3ae"/></linearGradient></defs>
+    <g stroke="#5aa9c4" stroke-width="2" fill="none" opacity=".22">
       <path d="M-20 120 H300 V240 H520"/><path d="M-20 760 H240 V640 H430"/><path d="M1620 180 H1360 V320 H1180"/>
       <path d="M1620 700 H1420 V580 H1240"/><path d="M180 -20 V180 H60"/><path d="M980 -20 V90 H1120"/>
     </g>
-    <g fill="#39c2d7" opacity=".5"><circle cx="300" cy="120" r="5"/><circle cx="520" cy="240" r="5"/><circle cx="240" cy="760" r="5"/><circle cx="1360" cy="180" r="5"/><circle cx="1180" cy="320" r="5"/><circle cx="1420" cy="700" r="5"/><circle cx="180" cy="180" r="5"/></g>
+    <g fill="#5aa9c4" opacity=".5"><circle cx="300" cy="120" r="5"/><circle cx="520" cy="240" r="5"/><circle cx="240" cy="760" r="5"/><circle cx="1360" cy="180" r="5"/><circle cx="1180" cy="320" r="5"/><circle cx="1420" cy="700" r="5"/><circle cx="180" cy="180" r="5"/></g>
     <!-- dusk window -->
     <g><rect x="1246" y="64" width="300" height="250" rx="12" fill="url(#dusk)" opacity=".92"/>
-      <circle cx="1470" cy="130" r="30" fill="#ffe1b3"/>
-      <g fill="#0e2340"><rect x="1268" y="220" width="44" height="94"/><rect x="1324" y="188" width="36" height="126"/><rect x="1372" y="232" width="52" height="82"/><rect x="1436" y="204" width="34" height="110"/><rect x="1482" y="240" width="46" height="74"/></g>
+      <circle cx="1470" cy="130" r="30" fill="#ffd166"/>
+      <g fill="#6f9dbd"><rect x="1268" y="220" width="44" height="94"/><rect x="1324" y="188" width="36" height="126"/><rect x="1372" y="232" width="52" height="82"/><rect x="1436" y="204" width="34" height="110"/><rect x="1482" y="240" width="46" height="74"/></g>
       <g fill="#ffd98a"><rect x="1280" y="238" width="8" height="10"/><rect x="1336" y="210" width="8" height="10"/><rect x="1448" y="226" width="8" height="10"/><rect x="1496" y="258" width="8" height="10"/></g>
-      <rect x="1246" y="64" width="300" height="250" rx="12" fill="none" stroke="#274b6e" stroke-width="8"/><path d="M1396 64 V314 M1246 189 H1546" stroke="#274b6e" stroke-width="6"/></g>
+      <rect x="1246" y="64" width="300" height="250" rx="12" fill="none" stroke="#9fc3d8" stroke-width="8"/><path d="M1396 64 V314 M1246 189 H1546" stroke="#9fc3d8" stroke-width="6"/></g>
     <!-- whiteboard with system design -->
-    <g transform="rotate(-1.5 760 210)"><rect x="560" y="84" width="410" height="252" rx="10" fill="#f4f1e6"/><rect x="560" y="84" width="410" height="252" rx="10" fill="none" stroke="#8fa6b8" stroke-width="5"/>
+    <g transform="rotate(-1.5 760 210)"><rect x="560" y="84" width="410" height="252" rx="10" fill="#ffffff"/><rect x="560" y="84" width="410" height="252" rx="10" fill="none" stroke="#b8cfe0" stroke-width="5"/>
       <text x="586" y="118" font-family="IBM Plex Mono,monospace" font-size="17" fill="#0e4a5a" font-weight="600">system design — v3</text>
       <g fill="none" stroke="#33526e" stroke-width="3"><rect x="592" y="142" width="96" height="52" rx="8"/><rect x="736" y="142" width="96" height="52" rx="8"/><rect x="664" y="240" width="96" height="52" rx="8"/><rect x="832" y="240" width="104" height="52" rx="8"/></g>
       <g font-family="IBM Plex Mono,monospace" font-size="15" fill="#33526e"><text x="612" y="174">client</text><text x="758" y="174">api</text><text x="690" y="272">db</text><text x="852" y="272">llm tools</text></g>
       <g stroke="#d97c1e" stroke-width="3.5" fill="none"><path d="M688 168 H728"/><path d="M784 194 L730 232"/><path d="M760 266 H824"/></g>
       <g fill="#d97c1e"><path d="M728 168 l-12-6 v12Z"/><path d="M728 234 l-2-14 12 6Z"/><path d="M824 266 l-12-6 v12Z"/></g>
-      <path d="M592 318 q60-14 120 0 t120 0" stroke="#39c2d7" stroke-width="3.5" fill="none"/>
+      <path d="M592 318 q60-14 120 0 t120 0" stroke="#5aa9c4" stroke-width="3.5" fill="none"/>
       <rect x="884" y="132" width="58" height="58" fill="#ffd98a" transform="rotate(5 913 161)"/><rect x="596" y="252" width="52" height="52" fill="#ffb3a0" transform="rotate(-6 622 278)"/>
       <g stroke="#7a5a1e" stroke-width="3" stroke-linecap="round"><path d="M896 152 h34 M896 166 h24"/></g></g>
     <!-- server rack -->
-    <g><rect x="1352" y="392" width="176" height="330" rx="12" fill="#0d2038" stroke="#274b6e" stroke-width="4"/>
-      <g fill="#132c4a" stroke="#274b6e" stroke-width="2"><rect x="1370" y="412" width="140" height="52" rx="6"/><rect x="1370" y="476" width="140" height="52" rx="6"/><rect x="1370" y="540" width="140" height="52" rx="6"/><rect x="1370" y="604" width="140" height="52" rx="6"/></g>
-      <g fill="#39c2d7"><circle class="blink" cx="1392" cy="438" r="6"/><circle cx="1416" cy="438" r="6" fill="#3ddc84"/><circle class="blink2" cx="1392" cy="502" r="6" fill="#f0a13c"/><circle cx="1416" cy="502" r="6" fill="#3ddc84"/><circle class="blink" cx="1392" cy="566" r="6" fill="#3ddc84"/><circle class="blink2" cx="1416" cy="566" r="6"/><circle cx="1392" cy="630" r="6" fill="#f0a13c"/><circle class="blink" cx="1416" cy="630" r="6" fill="#3ddc84"/></g>
-      <g stroke="#3d648c" stroke-width="4" stroke-linecap="round"><path d="M1444 430 h48 M1444 446 h48 M1444 494 h48 M1444 510 h48 M1444 558 h48 M1444 574 h48 M1444 622 h48 M1444 638 h48"/></g>
-      <text x="1372" y="706" font-family="IBM Plex Mono,monospace" font-size="15" fill="#7fa8c4">srv-01 · up</text></g>
+    <g><rect x="1352" y="392" width="176" height="330" rx="12" fill="#e8f2f8" stroke="#9fc3d8" stroke-width="4"/>
+      <g fill="#ffffff" stroke="#9fc3d8" stroke-width="2"><rect x="1370" y="412" width="140" height="52" rx="6"/><rect x="1370" y="476" width="140" height="52" rx="6"/><rect x="1370" y="540" width="140" height="52" rx="6"/><rect x="1370" y="604" width="140" height="52" rx="6"/></g>
+      <g fill="#5aa9c4"><circle class="blink" cx="1392" cy="438" r="6"/><circle cx="1416" cy="438" r="6" fill="#3ddc84"/><circle class="blink2" cx="1392" cy="502" r="6" fill="#f0a13c"/><circle cx="1416" cy="502" r="6" fill="#3ddc84"/><circle class="blink" cx="1392" cy="566" r="6" fill="#3ddc84"/><circle class="blink2" cx="1416" cy="566" r="6"/><circle cx="1392" cy="630" r="6" fill="#f0a13c"/><circle class="blink" cx="1416" cy="630" r="6" fill="#3ddc84"/></g>
+      <g stroke="#a9c6d8" stroke-width="4" stroke-linecap="round"><path d="M1444 430 h48 M1444 446 h48 M1444 494 h48 M1444 510 h48 M1444 558 h48 M1444 574 h48 M1444 622 h48 M1444 638 h48"/></g>
+      <text x="1372" y="706" font-family="IBM Plex Mono,monospace" font-size="15" fill="#4d6478">srv-01 · up</text></g>
     <!-- shelf + plant + sticky notes left -->
-    <g><rect x="56" y="470" width="250" height="14" rx="6" fill="#274b6e"/>
+    <g><rect x="56" y="470" width="250" height="14" rx="6" fill="#9fc3d8"/>
       <g><rect x="80" y="404" width="30" height="66" fill="#14707e"/><rect x="114" y="416" width="26" height="54" fill="#d97c1e"/><rect x="144" y="398" width="30" height="72" fill="#33526e"/><rect x="178" y="422" width="24" height="48" fill="#c2412f"/></g>
       <path d="M252 470 v-34 M252 444 q-26-6-30-30 M252 440 q24-10 24-34" stroke="#3ddc84" stroke-width="5" fill="none" stroke-linecap="round"/>
       <path d="M230 470 h44 l-6 34 h-32Z" fill="#c96f3b"/>
@@ -455,19 +548,19 @@ body.lab-awake .hotspot:not(.start)::after{animation:pulse 3.2s infinite}
       <g stroke="#7a5a1e" stroke-width="3" stroke-linecap="round"><path d="M98 556 h38 M98 572 h26"/></g>
       <g stroke="#0e4a5a" stroke-width="3" stroke-linecap="round"><path d="M178 564 h38 M178 580 h26"/></g></g>
     <!-- desk with dual monitors -->
-    <g><rect x="430" y="700" width="760" height="26" rx="8" fill="#1b3350"/><rect x="470" y="726" width="22" height="120" fill="#132740"/><rect x="1128" y="726" width="22" height="120" fill="#132740"/>
-      <g><rect x="470" y="512" width="252" height="164" rx="10" fill="#081a2c" stroke="#39c2d7" stroke-width="3"/>
+    <g><rect x="430" y="700" width="760" height="26" rx="8" fill="#e3cdaa"/><rect x="470" y="726" width="22" height="120" fill="#c8ab84"/><rect x="1128" y="726" width="22" height="120" fill="#c8ab84"/>
+      <g><rect x="470" y="512" width="252" height="164" rx="10" fill="#081a2c" stroke="#5aa9c4" stroke-width="3"/>
         <g font-family="IBM Plex Mono,monospace" font-size="16"><text x="492" y="546" fill="#3ddc84">$ java -jar api.jar</text><text x="492" y="576" fill="#9fe8f5">POST /payments 200</text><text x="492" y="604" fill="#9fe8f5">idempotency ✓</text><text x="492" y="632" fill="#f0a13c">latency 41ms</text></g>
-        <rect x="578" y="676" width="36" height="26" fill="#274b6e"/></g>
+        <rect x="578" y="676" width="36" height="26" fill="#9fc3d8"/></g>
       <g><rect x="902" y="512" width="252" height="164" rx="10" fill="#081a2c" stroke="#f0a13c" stroke-width="3"/>
-        <g stroke="#39c2d7" stroke-width="2.5" fill="none"><path d="M980 640 L1000 580 L1030 548 L1068 556 L1088 600 L1052 640 L1012 648 Z M1000 580 L1052 640 M1030 548 L1088 600"/></g>
+        <g stroke="#5aa9c4" stroke-width="2.5" fill="none"><path d="M980 640 L1000 580 L1030 548 L1068 556 L1088 600 L1052 640 L1012 648 Z M1000 580 L1052 640 M1030 548 L1088 600"/></g>
         <g fill="#f0a13c"><circle cx="980" cy="640" r="6"/><circle cx="1000" cy="580" r="6"/><circle cx="1030" cy="548" r="6"/><circle cx="1068" cy="556" r="6"/><circle cx="1088" cy="600" r="6"/><circle cx="1052" cy="640" r="6"/></g>
         <text x="924" y="546" font-family="IBM Plex Mono,monospace" font-size="15" fill="#9fe8f5">hand landmarks · 21 pts</text>
-        <rect x="1010" y="676" width="36" height="26" fill="#274b6e"/></g>
-      <rect x="760" y="712" width="110" height="14" rx="6" fill="#274b6e"/>
+        <rect x="1010" y="676" width="36" height="26" fill="#9fc3d8"/></g>
+      <rect x="760" y="712" width="110" height="14" rx="6" fill="#9fc3d8"/>
       <g><path d="M1168 700 v-40" stroke="#f0a13c" stroke-width="6" stroke-linecap="round"/><circle cx="1168" cy="650" r="17" fill="#ffd98a"/><circle cx="1168" cy="650" r="34" fill="#f0a13c" opacity=".18"/></g></g>
-    <path d="M0 856 H1600" stroke="#274b6e" stroke-width="3"/>
-    <g stroke="#1d3c5c" stroke-width="2"><path d="M200 900 L420 856 M600 900 L700 856 M1000 900 L980 856 M1400 900 L1260 856"/></g>
+    <path d="M0 856 H1600" stroke="#9fc3d8" stroke-width="3"/>
+    <g stroke="#d3e2ec" stroke-width="2"><path d="M200 900 L420 856 M600 900 L700 856 M1000 900 L980 856 M1400 900 L1260 856"/></g>
   </svg>
 
   <div class="lab-head">
