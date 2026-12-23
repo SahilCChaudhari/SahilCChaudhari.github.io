@@ -261,21 +261,162 @@ select.tool{background:#081a2c;color:#eaf4ec;border:1px solid rgba(255,255,255,.
   .notebook{padding:24px 18px 24px 52px}.notebook::before{left:36px}
   .cursor-opt{width:96px}
 }
+
+/* ===== Guided entry layer ===== */
+html{scroll-behavior:smooth}
+body{overflow:auto;background:#0a1830}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 22px;background:rgba(8,20,38,.88);backdrop-filter:blur(8px);border-bottom:1px solid rgba(57,194,215,.28)}
+.mini-nav,.top-links{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.topbar button,.topbar a{padding:9px 14px;border-radius:999px;border:1px solid rgba(57,194,215,.35);background:rgba(255,255,255,.04);color:var(--cream);font-weight:600;font-size:14px;text-decoration:none;min-height:42px;display:inline-flex;align-items:center;justify-content:center}
+.topbar button:hover,.topbar a:hover{background:var(--amber);border-color:var(--amber);color:#fff}
+.mini-nav b{font-family:"IBM Plex Mono",monospace;color:var(--amber2);margin-right:7px;font-size:13px}
+.topbar .resume-link{background:var(--amber);border-color:var(--amber);color:#fff}
+.topbar .resume-link:hover{background:var(--brick);border-color:var(--brick)}
+.entry{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:104px 28px 44px;color:var(--cream);background:radial-gradient(820px 460px at 88% -8%,rgba(240,161,60,.22),transparent 62%),linear-gradient(180deg,#0a1830 0%,#0e2340 58%,#10263f 100%)}
+.entry-inner{width:min(1120px,100%);margin:0 auto}
+.entry h1{font-size:clamp(42px,5.4vw,66px);margin-top:12px;max-width:14em}
+.entry .role{margin-top:14px}
+.stack-line{font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:#9fe8f5;margin:12px 0 0}
+.entry-meta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+.entry-meta .terminal{margin:0}
+.entry-meta .avail{margin-top:0}
+.doors{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.door{flex:1 1 300px;max-width:440px;text-align:left;border-radius:18px;padding:17px 22px;min-height:76px}
+.door strong{display:block;font-size:18.5px;letter-spacing:-.01em}
+.door span{display:block;font-size:14px;margin-top:3px;opacity:.88;font-weight:500}
+.door.primary{background:var(--amber);border:2px solid var(--amber);color:#fff;box-shadow:0 14px 32px rgba(217,124,30,.35)}
+.door.primary:hover{background:var(--brick);border-color:var(--brick)}
+.door.secondary{background:rgba(57,194,215,.08);border:2px solid rgba(57,194,215,.55);color:var(--cream)}
+.door.secondary:hover{background:rgba(57,194,215,.2)}
+.proof-label{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);font-weight:600;margin:34px 0 0}
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+.proof-card{background:var(--paper);color:var(--ink);border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;box-shadow:0 16px 36px rgba(0,0,0,.3)}
+.proof-card .pk{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:#b35a12;font-weight:600;margin:0}
+.proof-card h3{margin:8px 0 0;font-size:20px;letter-spacing:-.01em;line-height:1.2}
+.proof-card p{color:var(--muted);font-size:15px;margin:8px 0 0}
+.proof-card .chips{margin-top:14px}
+.proof-card .chips li{font-size:11.5px;padding:4px 10px}
+.proof-link{margin-top:auto;padding-top:16px;background:none;border:0;text-align:left;font-weight:800;font-size:15px;color:var(--brick);padding-left:0;padding-right:0;min-height:44px}
+.proof-link:hover{text-decoration:underline}
+.scene{position:relative;height:min(1080px,max(720px,100dvh))}
+.lab-head{position:absolute;top:84px;left:30px;z-index:6;max-width:330px;background:rgba(8,20,38,.68);border:1px solid rgba(57,194,215,.32);border-radius:18px;padding:18px 20px;backdrop-filter:blur(5px);color:var(--cream)}
+.lab-head h2{font-family:"Newsreader",Georgia,serif;font-size:30px;line-height:1.05;margin:0;font-weight:650}
+.lab-head h2 em{color:var(--amber2)}
+.lab-head p{font-family:"IBM Plex Mono",monospace;font-size:15px;line-height:1.45;margin:10px 0 0;color:#e8f6fa;font-weight:600}
+.lab-head small{display:block;margin-top:7px;color:#a9bfd2;font-size:13.5px;line-height:1.45}
+.lab-head .tour-open{margin-top:14px;background:var(--paper);border:1.5px solid var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;min-height:44px;color:var(--ink)}
+.lab-head .tour-open:hover{background:var(--amber);border-color:var(--amber);color:#fff}
+.stage{left:57%;top:54%;transform:translate(-50%,-50%);width:min(500px,44vw)}
+.hotspot .pin{inset:14px;background:var(--lake)}
+.hotspot::after{animation:none;opacity:0}
+.hotspot .tag{opacity:1;font-size:12px;padding:3px 10px;background:rgba(255,253,247,.95);color:#0b1a2e;bottom:calc(100% - 2px)}
+.hotspot.start .pin{inset:10px;background:var(--amber)}
+.hotspot.start::after{animation:pulse 1.9s infinite;opacity:1;border-color:rgba(240,161,60,.9)}
+.hotspot.start .tag{background:var(--amber2);font-size:13px;padding:5px 12px}
+body.lab-awake .hotspot:not(.start)::after{animation:pulse 3.2s infinite}
+.picker{position:relative;inset:auto;z-index:auto;display:block;padding:60px 24px 66px;background:radial-gradient(900px 520px at 50% -10%,#16405e,#0a1830 65%)}
+.picker h2{font-size:clamp(30px,4.4vw,44px)}
+.egg-hint{font-family:"Caveat",cursive;font-size:26px;color:#ffe1b3;margin:26px auto 0}
+.footer-links{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.footer-links a,.footer-links button{padding:10px 18px;border-radius:999px;border:1px solid rgba(57,194,215,.45);color:var(--cream);background:transparent;font-weight:700;font-size:14.5px;text-decoration:none;min-height:46px;display:inline-flex;align-items:center}
+.footer-links a:hover,.footer-links button:hover{background:var(--amber);border-color:var(--amber);color:#fff}
+@media (max-width:1020px){
+  .stage{width:min(430px,52vw);left:60%}
+  .lab-head{max-width:280px}
+  .index{width:262px}
+  .mini-nav button{padding:9px 10px;font-size:13.5px}
+}
+@media (max-width:760px){
+  .topbar{flex-direction:column;align-items:stretch;gap:6px;padding:8px 12px}
+  .mini-nav,.top-links{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .topbar button,.topbar a{padding:7px 4px;font-size:13px;min-height:40px}
+  .mini-nav b{margin-right:4px;font-size:12px}
+  .entry{padding:138px 18px 38px;justify-content:flex-start}
+  .entry h1{font-size:37px}
+  .role{font-size:16px}
+  .stack-line{font-size:12px;line-height:1.7}
+  .doors{flex-direction:column}
+  .door{max-width:100%;flex:none}
+  .proof{grid-template-columns:1fr}
+  .scene{height:max(690px,94dvh)}
+  .lab-head{top:118px;left:12px;right:12px;max-width:100%;padding:14px 16px}
+  .lab-head h2{font-size:24px}
+  .lab-head p{font-size:14px}
+  .lab-head .tour-open{margin-top:10px}
+  .stage{left:50%;top:57%;width:min(238px,66vw)}
+  .hotspot .tag{font-size:11px;padding:2px 8px}
+  .hotspot.start .tag{font-size:11.5px;padding:4px 10px}
+  .index{bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .picker{padding:48px 18px 56px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="picker" id="picker" role="dialog" aria-modal="true" aria-labelledby="picker-h">
-  <div>
-    <h2 id="picker-h">Pick a cursor, <em>tech edition</em></h2>
-    <p>It follows you around the lab. Give it a wiggle to try it out — or skip, no hard feelings.</p>
-    <div class="cursor-row" id="cursor-row"></div>
-    <button class="start-btn" id="picker-start" type="button">Start exploring</button>
-    <button class="skip-btn" id="picker-skip" type="button">Skip — just show me Sahil</button>
+<header class="topbar">
+  <nav class="mini-nav" aria-label="Guided tour">
+    <button type="button" data-open="projects"><b>1</b>Projects</button>
+    <button type="button" data-open="journey"><b>2</b>Experience</button>
+    <button type="button" data-open="backpack"><b>3</b>Skills</button>
+    <button type="button" data-open="notebook"><b>4</b>Beyond the Code</button>
+  </nav>
+  <div class="top-links">
+    <button type="button" data-open="wallet">Contact</button>
+    <button type="button" class="resume-link" data-open="onepage">Résumé</button>
+    <a href="https://github.com/SahilCChaudhari" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="https://www.linkedin.com/in/sahil-chaudhari-911abb237" target="_blank" rel="noopener">LinkedIn ↗</a>
   </div>
-</div>
+</header>
+
+<section class="entry" id="top" aria-label="Introduction">
+  <div class="entry-inner">
+    <p class="status"><span class="dot" aria-hidden="true"></span>denton.tx — <span id="local-time">—</span> — open to 2027 roles</p>
+    <h1><span id="greeting">Hello!</span> I’m <em>Sahil Chaudhari<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 30 3, 65 12, 98 5" fill="none" stroke="#d97c1e" stroke-width="4" stroke-linecap="round"/></svg></em>.</h1>
+    <p class="role">Software Engineer <span>— backend systems &amp; applied AI</span></p>
+    <p class="stack-line">Java · Spring Boot &nbsp;—&nbsp; Python · RAG &nbsp;—&nbsp; OpenCV · MediaPipe &nbsp;—&nbsp; MCP · LLM tools</p>
+    <div class="entry-meta">
+      <span class="avail">UNT CS ’27 · GPA 3.85 · graduating May 2027</span>
+      <p class="terminal" aria-label="Currently building backend systems and applied AI"><span class="prompt" aria-hidden="true">$</span><span aria-hidden="true">building backend systems &amp; applied AI</span><span class="caret" aria-hidden="true"></span></p>
+    </div>
+    <div class="doors">
+      <button class="door primary" id="onepage-btn" type="button">
+        <strong>Recruiter? 60-second version →</strong>
+        <span>Experience, projects, skills, and contact — one page, no digging.</span>
+      </button>
+      <button class="door secondary" id="explore-btn" type="button">
+        <strong>Explore the lab ↓</strong>
+        <span>The interactive version — my gear, live demos, and a few easter eggs.</span>
+      </button>
+    </div>
+    <p class="proof-label">Proof, up front</p>
+    <div class="proof">
+      <article class="proof-card">
+        <p class="pk">1st Place · UNT R&amp;D Expo 2025</p>
+        <h3>Air Signature Authentication</h3>
+        <p>Sign in mid-air to authenticate — hand tracking at under 50&nbsp;ms per frame. 1st Place, Undergraduate Research.</p>
+        <ul class="chips"><li>Python</li><li>OpenCV</li><li>MediaPipe</li><li>Spring Boot</li></ul>
+        <button class="proof-link" type="button" data-open="projects" data-proj="0">Try the demo →</button>
+      </article>
+      <article class="proof-card">
+        <p class="pk">Internship · Sound of Earth</p>
+        <h3>RAG AI Chatbot</h3>
+        <p>LLM chatbot for a climate nonprofit that answers from their own curated content, not from thin air.</p>
+        <ul class="chips"><li>Python</li><li>RAG</li><li>LLMs</li><li>REST APIs</li></ul>
+        <button class="proof-link" type="button" data-open="journey" data-scroll="job-sound">See the role →</button>
+      </article>
+      <article class="proof-card">
+        <p class="pk">Internship · Proxel Solutions</p>
+        <h3>Payments API</h3>
+        <p>Spring Boot payment APIs with PayPal and UPI integration, idempotency controls, and secure validation.</p>
+        <ul class="chips"><li>Java</li><li>Spring Boot</li><li>PostgreSQL</li></ul>
+        <button class="proof-link" type="button" data-open="journey" data-scroll="job-proxel">See the role →</button>
+      </article>
+    </div>
+  </div>
+</section>
 <div id="cursor-follower" aria-hidden="true"></div>
 
-<main class="scene" id="scene" aria-label="Sahil Chaudhari portfolio scene">
+<main class="scene" id="lab" aria-label="Sahil Chaudhari portfolio scene">
   <svg class="scene-bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4a73"/><stop offset=".55" stop-color="#c96f3b"/><stop offset="1" stop-color="#f0a13c"/></linearGradient></defs>
     <g stroke="#39c2d7" stroke-width="2" fill="none" opacity=".22">
@@ -329,21 +470,14 @@ select.tool{background:#081a2c;color:#eaf4ec;border:1px solid rgba(255,255,255,.
     <g stroke="#1d3c5c" stroke-width="2"><path d="M200 900 L420 856 M600 900 L700 856 M1000 900 L980 856 M1400 900 L1260 856"/></g>
   </svg>
 
-  <div class="hero">
-    <p class="status"><span class="dot" aria-hidden="true"></span>denton.tx — <span id="local-time">—</span> — open to 2027 roles</p>
-    <h1><span id="greeting">Hello!</span> I’m <em>Sahil<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 30 3, 65 12, 98 5" fill="none" stroke="#d97c1e" stroke-width="4" stroke-linecap="round"/></svg></em>.</h1>
-    <p class="role">Software Engineer <span>— backend systems &amp; applied AI</span></p>
-    <p class="terminal" aria-label="Currently: building backend systems, training gesture models, wiring LLM tools"><span class="prompt" aria-hidden="true">$</span><span id="typed" aria-hidden="true">building backend systems</span><span class="caret" aria-hidden="true"></span></p>
-    <ul class="hero-chips" aria-label="Core stack"><li><b>Java</b> · Spring Boot</li><li><b>Python</b> · RAG</li><li><b>OpenCV</b> · MediaPipe</li><li><b>MCP</b> · LLM tools</li></ul>
-    <span class="avail">UNT CS ’27 · GPA 3.85 · graduating May 2027</span>
+  <div class="lab-head">
+    <h2 id="lab-h" tabindex="-1">Welcome to <em>the lab</em></h2>
+    <p>Click the glowing objects — start with the whiteboard.</p>
+    <small>That’s 1 · Projects. The numbered bar up top is the same tour in plain text, any time you want it.</small>
+    <button class="tour-open" id="tour-btn" type="button">? &nbsp;Take the guided tour</button>
   </div>
 
-  <div class="top-actions">
-    <button class="pill-btn" id="onepage-btn" type="button">In a hurry? <b>One-page version</b></button>
-    <button class="round-btn" id="tour-btn" type="button" aria-label="Take a guided tour">?</button>
-  </div>
-
-  <div class="stage" id="stage">
+    <div class="stage" id="stage">
     <svg class="character" viewBox="0 0 520 640" role="img" aria-label="Illustration of Sahil in a hoodie with headphones around his neck, a gear backpack, rolled blueprint, notebook, degree magazine and card holder, one hand raised with hand-tracking landmark dots">
       <g stroke="#0b1a2e" stroke-width="4" stroke-linejoin="round">
         <rect x="52" y="286" width="118" height="196" rx="42" fill="#14707e"/>
@@ -425,16 +559,24 @@ select.tool{background:#081a2c;color:#eaf4ec;border:1px solid rgba(255,255,255,.
     <div class="quip" id="quip" role="status" aria-live="polite"></div>
   </div>
 
-  <div class="instruction">
-    <p>$ open --loadout</p>
-    <small>Everything I’ve built is in the gear I’m carrying. Tap a glowing dot — or use the loadout index, if you’re sensible.</small>
-  </div>
-
   <nav class="index" id="index-card" aria-label="Portfolio index">
     <h2>Loadout index</h2>
     <ol id="index-list"></ol>
   </nav>
 </main>
+
+<footer class="picker" id="picker" aria-labelledby="picker-h">
+  <h2 id="picker-h">Pick a cursor, <em>tech edition</em></h2>
+  <p>It follows you around the lab. Give it a wiggle to try it out — or keep the plain arrow, no hard feelings.</p>
+  <div class="cursor-row" id="cursor-row"></div>
+  <p class="egg-hint">psst — in the lab, tap my headphones. there’s an easter egg.</p>
+  <div class="footer-links">
+    <button type="button" id="back-top">↑ Back to the top</button>
+    <button type="button" data-open="wallet">Contact</button>
+    <a href="https://github.com/SahilCChaudhari" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="https://www.linkedin.com/in/sahil-chaudhari-911abb237" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </div>
+</footer>
 
 <!-- 1 Journey -->
 <div class="overlay" data-overlay="journey"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="journey-h">
@@ -467,7 +609,7 @@ select.tool{background:#081a2c;color:#eaf4ec;border:1px solid rgba(255,255,255,.
         <li><strong>1st Place, Undergraduate Research Category</strong> — UNT R&amp;D Expo 2025.</li>
       </ul>
     </article>
-    <article class="job">
+    <article class="job" id="job-sound">
       <div class="job-head"><div><h3>AI Chatbot Engineer Intern</h3><p class="org">Sound of Earth · climate nonprofit</p></div><span class="date-pill">Jan 2026 — May 2026</span></div>
       <ul>
         <li>Built an <strong>LLM-powered chatbot using RAG</strong> over curated climate content, so answers came from the organization’s own material.</li>
@@ -475,7 +617,7 @@ select.tool{background:#081a2c;color:#eaf4ec;border:1px solid rgba(255,255,255,.
         <li>Did the <strong>prompt engineering and response evaluation</strong> — checking accuracy, relevance, and safety, including hallucination, bias, and privacy risks.</li>
       </ul>
     </article>
-    <article class="job">
+    <article class="job" id="job-proxel">
       <div class="job-head"><div><h3>Software Engineer Intern</h3><p class="org">Proxel Solutions</p></div><span class="date-pill">Aug 2022 — Mar 2023</span></div>
       <ul>
         <li>Built <strong>Java Spring Boot REST APIs</strong> with PayPal and UPI SDK integration, idempotency controls, and secure transaction validation.</li>
@@ -803,20 +945,20 @@ var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelect
 
 /* ---------- Sections, hotspots, index ---------- */
 var SECTIONS=[
- {id:"journey", title:"My Journey", obj:"lab access card", x:50, y:52},
- {id:"projects", title:"Projects", obj:"whiteboard", x:82, y:56},
- {id:"backpack", title:"Gear Bag", obj:"skills + GitHub", x:21, y:60},
- {id:"degree", title:"Degree", obj:"magazine", x:78, y:79},
- {id:"notebook", title:"Beyond the Code", obj:"field notes", x:32, y:77},
- {id:"wallet", title:"Contact", obj:"card holder", x:61, y:71}
+ {id:"projects", title:"Projects", obj:"whiteboard", label:"1 · Projects", x:82, y:56},
+ {id:"journey", title:"Experience", obj:"lab access card", label:"2 · Experience", x:50, y:52},
+ {id:"backpack", title:"Skills", obj:"gear bag", label:"3 · Skills", x:21, y:60},
+ {id:"notebook", title:"Beyond the Code", obj:"field notes", label:"4 · Beyond the Code", x:32, y:77},
+ {id:"degree", title:"Degree", obj:"magazine", label:"Degree", x:78, y:79},
+ {id:"wallet", title:"Contact", obj:"card holder", label:"Contact", x:61, y:71}
 ];
 var stage=$("#stage"), indexList=$("#index-list");
 SECTIONS.forEach(function(s,i){
   var b=document.createElement("button");
-  b.type="button"; b.className="hotspot"; b.dataset.section=s.id;
+  b.type="button"; b.className="hotspot"+(s.id==="projects"?" start":""); b.dataset.section=s.id;
   b.style.left=s.x+"%"; b.style.top=s.y+"%";
   b.setAttribute("aria-label","Open "+s.title+" ("+s.obj+")");
-  b.innerHTML='<span class="tag" aria-hidden="true">'+s.obj+' ↘</span><span class="pin" aria-hidden="true"></span>';
+  b.innerHTML='<span class="tag" aria-hidden="true">'+s.label+'</span><span class="pin" aria-hidden="true"></span>';
   stage.appendChild(b);
 
   var li=document.createElement("li");
@@ -834,7 +976,7 @@ $$("[data-section]").forEach(function(el){
   el.addEventListener("mouseleave",function(){setHot(id,false)});
   el.addEventListener("focus",function(){setHot(id,true)});
   el.addEventListener("blur",function(){setHot(id,false)});
-  el.addEventListener("click",function(){openSection(id,el)});
+  el.addEventListener("click",function(){document.body.classList.add("lab-awake");openSection(id,el)});
 });
 
 /* ---------- Modals + hash routing + focus ---------- */
@@ -883,6 +1025,30 @@ window.addEventListener("hashchange",function(){
   else if(!id) closeModal(true);
 });
 $("#onepage-btn").addEventListener("click",function(){openSection("onepage",this)});
+$$("[data-open]").forEach(function(el){
+  el.addEventListener("click",function(){
+    openSection(el.dataset.open,el);
+    if(el.dataset.proj!==undefined) showProj(+el.dataset.proj);
+    if(el.dataset.scroll){
+      var target=document.getElementById(el.dataset.scroll);
+      var modal=target ? target.closest(".modal") : null;
+      if(target && modal){
+        setTimeout(function(){
+          modal.scrollTop += target.getBoundingClientRect().top - modal.getBoundingClientRect().top - 24;
+        },60);
+      }
+    }
+  });
+});
+var reduceMotion=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+$("#explore-btn").addEventListener("click",function(){
+  document.body.classList.add("lab-awake");
+  $("#lab").scrollIntoView({behavior:reduceMotion?"auto":"smooth"});
+  setTimeout(function(){$("#lab-h").focus({preventScroll:true})}, reduceMotion?0:650);
+});
+$("#back-top").addEventListener("click",function(){
+  $("#top").scrollIntoView({behavior:reduceMotion?"auto":"smooth"});
+});
 
 /* ---------- Live Denton time + greeting ---------- */
 function tickTime(){
@@ -896,28 +1062,9 @@ function tickTime(){
 }
 tickTime(); setInterval(tickTime,30000);
 
-/* ---------- Terminal typing line ---------- */
-(function(){
-  var el=$("#typed"); if(!el) return;
-  var phrases=["building backend systems","training gesture models","wiring LLM tools","presenting research in public"];
-  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){ el.textContent=phrases[0]; return; }
-  var pi=0, ci=phrases[0].length, deleting=false;
-  function step(){
-    var word=phrases[pi];
-    if(!deleting){
-      ci++;
-      if(ci>=word.length){ ci=word.length; el.textContent=word; deleting=true; setTimeout(step,1900); return; }
-    }else{
-      ci--;
-      if(ci<=0){ ci=0; deleting=false; pi=(pi+1)%phrases.length; }
-    }
-    el.textContent=phrases[pi].slice(0,ci);
-    setTimeout(step, deleting?34:62);
-  }
-  setTimeout(function(){ deleting=true; step(); },1900);
-})();
+/* Terminal line is static by design: one line, no typing loop. */
 
-/* ---------- Cursor picker ---------- */
+/* ---------- Cursor picker (footer) ---------- */
 var CURSORS=[
  {id:"hand",label:"Gesture hand",svg:'<svg viewBox="0 0 48 48"><path d="M24 6v16M14 12l6 12M34 12l-6 12M9 24l11 6M39 24L28 30" stroke="#39c2d7" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="34" r="8" fill="#f0a13c" stroke="#20302a" stroke-width="3"/><circle cx="24" cy="6" r="3.5" fill="#b33a2b"/><circle cx="14" cy="12" r="3" fill="#b33a2b"/><circle cx="34" cy="12" r="3" fill="#b33a2b"/></svg>'},
  {id:"terminal",label:"Terminal",svg:'<svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="6" fill="#20302a"/><path d="M13 19l7 5-7 5M24 31h11" stroke="#7bd7a8" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'},
@@ -925,7 +1072,7 @@ var CURSORS=[
  {id:"plane",label:"Paper plane",svg:'<svg viewBox="0 0 48 48"><path d="M44 6L6 22l14 6 5 14 7-11 12 5z" fill="#fffdf7" stroke="#20302a" stroke-width="3" stroke-linejoin="round"/><path d="M20 28L44 6" stroke="#d97c1e" stroke-width="3"/></svg>'},
  {id:"arrow",label:"Plain arrow",svg:'<svg viewBox="0 0 48 48"><path d="M14 6l22 20-13 2-5 12z" fill="#f7f2e7" stroke="#0b1a2e" stroke-width="2.5" stroke-linejoin="round"/></svg>'}
 ];
-var picker=$("#picker"), follower=$("#cursor-follower"), chosenCursor="hand";
+var follower=$("#cursor-follower"), chosenCursor="arrow";
 var row=$("#cursor-row");
 CURSORS.forEach(function(c){
   var b=document.createElement("button");
@@ -946,15 +1093,10 @@ function setFollower(){
 setFollower();
 document.addEventListener("pointermove",function(e){
   if(e.pointerType==="touch") return;
-  follower.style.opacity = picker.hidden && follower.innerHTML ? "1":"0";
+  follower.style.opacity = follower.innerHTML ? "1":"0";
   follower.style.transform="translate("+(e.clientX+14)+"px,"+(e.clientY+16)+"px) rotate(-6deg)";
 });
-function dismissPicker(){ picker.hidden=true; }
-$("#picker-start").addEventListener("click",dismissPicker);
-$("#picker-skip").addEventListener("click",function(){chosenCursor="arrow";setFollower();dismissPicker();});
-var coarse=window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
 var startHash=location.hash.replace("#","");
-if(coarse || (startHash && overlay(startHash))){ picker.hidden=true; }
 if(startHash && overlay(startHash)){ openSection(startHash,null,true); }
 
 /* ---------- Easter egg ---------- */
@@ -975,10 +1117,10 @@ $("#cap-btn").addEventListener("click",function(){
 
 /* ---------- Guided tour ---------- */
 var TOUR=[
- {target:"#stage", h:"This is me, loadout and all", p:"Every glowing dot is a piece of gear — lab access card, whiteboard projects, gear bag, degree magazine, field notes, and card holder. Tap one to open it."},
- {target:"#index-card", h:"Prefer a list?", p:"The loadout index does the same job in plain text. Hover a row and the matching dot lights up on me, and the other way around."},
- {target:"#onepage-btn", h:"Recruiters, this way", p:"Short on time? The one-page version has the whole story — experience, projects, skills, education, and life beyond the code — with no digging."},
- {target:"#tour-btn", h:"That’s the tour", p:"Hit the question mark any time to run it again. Now go check the loadout."}
+ {target:"#stage", h:"Start with the whiteboard", p:"The pulsing dot is 1 · Projects. Every labeled dot is a piece of gear — experience, skills, beyond the code, degree, and contact. Tap one to open it."},
+ {target:".mini-nav", h:"The numbered tour", p:"1 Projects, 2 Experience, 3 Skills, 4 Beyond the Code — pinned at the top the whole time, so you can always tell where you are."},
+ {target:"#onepage-btn", h:"Recruiters, this way", p:"Short on time? The 60-second version has the whole story — experience, projects, skills, education, and contact — with no digging."},
+ {target:"#tour-btn", h:"That’s the tour", p:"Hit the tour button in the lab any time to run it again. Now go check the loadout."}
 ];
 var tourStep=0;
 function showTourStep(){
