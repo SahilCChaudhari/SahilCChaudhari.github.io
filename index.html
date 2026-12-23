@@ -429,6 +429,20 @@ body{background:#eef5f9;color:var(--ink)}
 .proj-nav{border-top-color:#b8d2e2}
 .proj-nav .count{color:var(--muted)}
 select.tool{background:#fff;color:var(--ink);border-color:#9fc3d8}
+.more-gh{margin-top:36px;border-top:1px dashed #b8d2e2;padding-top:26px}
+.more-gh-head{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;justify-content:space-between}
+.more-gh-head h3{font-family:"Newsreader",Georgia,serif;font-size:27px;line-height:1.1;margin:0;font-weight:650}
+.more-gh-head a{font-weight:800;color:var(--brick);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.more-gh-head a:hover{text-decoration:underline}
+.more-gh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.gh-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:19px 20px;display:flex;flex-direction:column;box-shadow:0 10px 24px rgba(19,58,86,.08)}
+.gh-card h4{margin:0;font-size:18px;letter-spacing:-.01em;line-height:1.25}
+.gh-card p{color:var(--muted);font-size:14.5px;margin:8px 0 0}
+.gh-card .chips{margin-top:13px}
+.gh-card .chips li{font-size:11.5px;padding:4px 10px}
+.gh-link{margin-top:auto;padding-top:16px;font-weight:800;font-size:14.5px;color:var(--pine);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.gh-link:hover{color:var(--brick);text-decoration:underline}
+@media (max-width:760px){.more-gh-grid{grid-template-columns:1fr}}
 /* Wallet + magazine */
 .wallet{background:linear-gradient(140deg,#dbeef6,#eef6fb 60%,#e2f0f7);box-shadow:inset 0 0 0 2px rgba(255,255,255,.7),0 18px 40px rgba(19,58,86,.16)}
 .wallet-id{background:#fff}
@@ -727,7 +741,7 @@ select.tool{background:#fff;color:var(--ink);border-color:#9fc3d8}
   <div class="modal-pad bp-grid">
     <p class="kicker">~/projects · the whiteboard</p>
     <h2 class="title" id="projects-h">Things I’ve <em>built</em></h2>
-    <p class="lede">Three builds off the whiteboard, each with a small demo you can poke. One sketch at a time.</p>
+    <p class="lede">Three flagship builds off the whiteboard, each with a small demo you can poke — plus more from GitHub below. One sketch at a time.</p>
     <div class="tabs" role="tablist" aria-label="Projects">
       <button type="button" role="tab" data-proj-tab="0" aria-selected="true">Air Signature</button>
       <button type="button" role="tab" data-proj-tab="1" aria-selected="false">Agentic Commerce</button>
@@ -827,6 +841,33 @@ select.tool{background:#fff;color:var(--ink);border-color:#9fc3d8}
       <span class="count" id="proj-count">01 / 03</span>
       <button class="demo-btn ghost" id="proj-next" type="button">Next →</button>
     </div>
+
+    <section class="more-gh" aria-labelledby="more-gh-h">
+      <div class="more-gh-head">
+        <h3 id="more-gh-h">More from GitHub</h3>
+        <a href="https://github.com/SahilCChaudhari" target="_blank" rel="noopener">More on GitHub ↗</a>
+      </div>
+      <div class="more-gh-grid">
+        <article class="gh-card">
+          <h4>AI Shopping Assistant</h4>
+          <p>AI-powered smart shopping assistant built with React, Node, and MongoDB.</p>
+          <ul class="chips"><li>React</li><li>Node</li><li>MongoDB</li><li>AI</li></ul>
+          <a class="gh-link" href="https://github.com/SahilCChaudhari/ai-shopping-assistant" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </article>
+        <article class="gh-card">
+          <h4>Event Horizon Website</h4>
+          <p>TypeScript web project.</p>
+          <ul class="chips"><li>TypeScript</li><li>Web</li></ul>
+          <a class="gh-link" href="https://github.com/SahilCChaudhari/Event-Horizon-Website" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </article>
+        <article class="gh-card">
+          <h4>JWKS Server</h4>
+          <p>Python JSON Web Key Set server for auth/token signing, from the CSCE 3550 security project series.</p>
+          <ul class="chips"><li>Python</li><li>JWKS</li><li>Auth</li><li>CSCE 3550</li></ul>
+          <a class="gh-link" href="https://github.com/SahilCChaudhari/Project-3_Bulking-up-our-JWKS-server" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </article>
+      </div>
+    </section>
   </div>
 </div></div>
 
@@ -999,6 +1040,7 @@ select.tool{background:#fff;color:var(--ink);border-color:#9fc3d8}
       <li><strong>Air Signature Authentication</strong> — Python, OpenCV, MediaPipe, Spring Boot. Biometric signature drawn in mid-air.</li>
       <li><strong>Agentic Commerce Platform</strong> — MCP server turning LLM tool calls into validated backend operations; Django inventory/catalog/order services; Claude &amp; Gemini APIs.</li>
       <li><strong>MCP Server for a Java Backend</strong> — structured LLM-to-backend communication over REST/JSON with validation, error handling, and multi-turn state.</li>
+      <li><strong>More on GitHub:</strong> <a href="https://github.com/SahilCChaudhari/ai-shopping-assistant" target="_blank" rel="noopener">AI Shopping Assistant</a> (React, Node, MongoDB) · <a href="https://github.com/SahilCChaudhari/Event-Horizon-Website" target="_blank" rel="noopener">Event Horizon Website</a> (TypeScript) · <a href="https://github.com/SahilCChaudhari/Project-3_Bulking-up-our-JWKS-server" target="_blank" rel="noopener">JWKS Server</a> (Python, CSCE 3550).</li>
     </ul>
 
     <h3>Skills</h3>
