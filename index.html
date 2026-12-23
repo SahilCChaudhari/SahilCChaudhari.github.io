@@ -457,10 +457,123 @@ select.tool{background:#fff;color:var(--ink);border-color:#9fc3d8}
 .small-btn:hover{background:var(--ink);color:#fff}
 .pill-btn,.round-btn{background:#fff}
 .pill-btn:hover{background:var(--ink);color:#fff}
+
+/* ===== Responsive simplification: one calm layout at every size ===== */
+/* Top bar never wraps into two pill rows; the numbered tour scrolls sideways if space runs out. */
+.topbar .brand,.lab-head .mobile-hint{display:none}
+.topbar{flex-wrap:nowrap}
+.mini-nav{min-width:0;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mini-nav::-webkit-scrollbar{display:none}
+.mini-nav button{flex:0 0 auto}
+.top-links{flex:0 0 auto;flex-wrap:nowrap}
+
+/* Small laptops: pull the character and index apart so labels never sit under cards. */
+@media (min-width:1021px) and (max-width:1400px){
+  .stage{left:54%;width:min(460px,40vw)}
+  .lab-head{max-width:300px}
+  .index{width:260px}
+}
+@media (min-width:1021px) and (max-width:1200px){
+  .index{width:240px}
+  .index .o{display:none}
+  .topbar{padding:10px 14px;gap:10px}
+  .topbar button,.topbar a{padding:9px 11px;font-size:13.5px}
+}
+
+/* Tablets and phones: compact single-row bar, lab scene flows top-to-bottom
+   (welcome → character → loadout) so nothing can overlap. */
+@media (max-width:1020px){
+  .topbar{flex-direction:row;align-items:center;gap:8px;padding:8px 12px}
+  .mini-nav,.top-links{display:flex}
+  .topbar .brand{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--pine);border-color:var(--pine);color:#fff;font-family:"Newsreader",Georgia,serif;font-size:17px;font-weight:650;letter-spacing:.02em}
+  .brand:hover{background:var(--amber);border-color:var(--amber)}
+  .mini-nav{flex:1 1 auto;gap:6px;padding:2px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent)}
+  .top-links{gap:6px}
+  .top-links a{display:none}
+  .topbar button,.topbar a{min-height:44px;padding:8px 12px;font-size:13.5px}
+  .entry{padding-top:92px}
+  .scene{height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;padding:84px 20px calc(36px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .lab-head{position:relative;top:auto;left:auto;right:auto;width:min(680px,100%);max-width:100%}
+  .stage{position:relative;left:auto;top:auto;transform:none;flex:0 0 auto;width:min(400px,78vw);margin-top:20px}
+  .index{position:relative;left:auto;right:auto;bottom:auto;width:min(680px,100%);margin-top:22px;padding:14px 12px 10px}
+  .index ol{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 8px}
+  .index button{min-height:46px}
+  .index .o{display:none}
+  /* Only the starting label shows; the rest are quiet dots until tapped, hovered, or focused. */
+  .hotspot{width:48px;height:48px}
+  .hotspot .pin{inset:16px}
+  .hotspot.start .pin{inset:12px}
+  .hotspot .tag{opacity:0;visibility:hidden;transform:translate(-50%,4px);transition:opacity .18s,transform .18s,visibility .18s}
+  .hotspot.start .tag,.hotspot.hot .tag,.hotspot.revealed .tag,.hotspot:focus-visible .tag{opacity:1;visibility:visible;transform:translateX(-50%)}
+  .lab-head .mobile-hint{display:block}
+}
+@media (min-width:761px) and (max-width:1020px){
+  .lab-head small:not(.mobile-hint){display:none}
+  .lab-head{padding:16px 20px}
+}
+
+/* Phones */
+@media (max-width:760px){
+  .entry{padding:82px 18px 38px}
+  .entry h1{font-size:36px;line-height:1.06}
+  .status{font-size:11px}
+  .role{font-size:15.5px;margin-top:10px}
+  .stack-line{font-size:12px;line-height:1.7}
+  .entry-meta{gap:9px;margin-top:13px}
+  .doors{gap:10px;margin-top:20px}
+  .door{padding:15px 18px;min-height:68px}
+  .door strong{font-size:17px}
+  .door span{font-size:13.5px}
+  .proof-label{margin-top:26px}
+  .proof{gap:12px;margin-top:12px}
+  .proof-card{padding:18px}
+  .scene{padding:76px 16px calc(32px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .lab-head{padding:14px 16px;border-radius:16px}
+  .lab-head h2{font-size:23px}
+  .lab-head p{font-size:13.5px;margin-top:7px}
+  .lab-head small:not(.mobile-hint){display:none}
+  .lab-head .mobile-hint{margin-top:6px;font-size:13px}
+  .lab-head .tour-open{margin-top:11px;padding:8px 15px;font-size:13.5px;min-height:44px}
+  .stage{width:min(320px,84vw);margin-top:16px}
+  .index{margin-top:18px}
+  .index ol{grid-template-columns:1fr 1fr;gap:2px 6px}
+  .index button{font-size:14.5px;padding:9px 8px}
+  .picker{padding:44px 16px 52px}
+  .footer-links{gap:8px}
+  .footer-links a,.footer-links button{min-height:46px;padding:10px 15px}
+}
+
+/* Small phones */
+@media (max-width:400px){
+  .topbar{gap:6px;padding:8px 10px}
+  .brand{width:40px;height:40px;font-size:15.5px}
+  .topbar button,.topbar a{padding:8px 9px;font-size:13px}
+  .mini-nav b{margin-right:4px}
+  .entry{padding-left:16px;padding-right:16px}
+  .entry h1{font-size:33px}
+  .terminal{font-size:12px}
+  .avail{font-size:11.5px}
+  .scene{padding-left:14px;padding-right:14px}
+  .index button{font-size:13.5px;gap:7px;padding:9px 6px}
+  .cursor-opt{width:88px;padding:13px 8px 10px}
+}
+
+/* Short landscape screens: keep dialogs and the tour card inside the viewport. */
+@media (max-height:520px){
+  .entry{padding-top:80px;min-height:0}
+  .scene{padding-top:76px}
+  .overlay{padding:8px}
+  .modal{max-height:calc(100dvh - 16px)}
+  .modal-pad{padding:20px 22px 26px}
+  .modal h2.title{font-size:30px}
+  .tour-card{bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-height:calc(100dvh - 24px);overflow:auto;padding:18px 20px}
+  .picker{padding:36px 18px 42px}
+}
 </style>
 </head>
 <body>
 <header class="topbar">
+  <a class="brand" href="#top" aria-label="Sahil Chaudhari — back to top">SC</a>
   <nav class="mini-nav" aria-label="Guided tour">
     <button type="button" data-open="projects"><b>1</b>Projects</button>
     <button type="button" data-open="journey"><b>2</b>Experience</button>
@@ -581,6 +694,7 @@ select.tool{background:#fff;color:var(--ink);border-color:#9fc3d8}
     <h2 id="lab-h" tabindex="-1">Welcome to <em>the lab</em></h2>
     <p>Click the glowing objects — start with the whiteboard.</p>
     <small>That’s 1 · Projects. The numbered bar up top is the same tour in plain text, any time you want it.</small>
+    <small class="mobile-hint">Tap a dot for its label — tap again to open it.</small>
     <button class="tour-open" id="tour-btn" type="button">? &nbsp;Take the guided tour</button>
   </div>
 
@@ -1105,13 +1219,24 @@ SECTIONS.forEach(function(s,i){
 function setHot(id,on){
   $$('[data-section="'+id+'"]').forEach(function(el){el.classList.toggle("hot",on)});
 }
+var coarseSmall=window.matchMedia("(max-width:1020px) and (pointer:coarse)");
 $$("[data-section]").forEach(function(el){
   var id=el.dataset.section;
   el.addEventListener("mouseenter",function(){setHot(id,true)});
   el.addEventListener("mouseleave",function(){setHot(id,false)});
   el.addEventListener("focus",function(){setHot(id,true)});
   el.addEventListener("blur",function(){setHot(id,false)});
-  el.addEventListener("click",function(){document.body.classList.add("lab-awake");openSection(id,el)});
+  el.addEventListener("click",function(e){
+    /* On touch screens the quiet dots reveal their label on first tap, open on second. */
+    if(el.classList.contains("hotspot") && !el.classList.contains("start") &&
+       coarseSmall.matches && e.detail>0 && !el.classList.contains("revealed")){
+      $$(".hotspot.revealed").forEach(function(o){o.classList.remove("revealed")});
+      el.classList.add("revealed");
+      return;
+    }
+    $$(".hotspot.revealed").forEach(function(o){o.classList.remove("revealed")});
+    document.body.classList.add("lab-awake");openSection(id,el);
+  });
 });
 
 /* ---------- Modals + hash routing + focus ---------- */
@@ -1252,7 +1377,7 @@ $("#cap-btn").addEventListener("click",function(){
 
 /* ---------- Guided tour ---------- */
 var TOUR=[
- {target:"#stage", h:"Start with the whiteboard", p:"The pulsing dot is 1 · Projects. Every labeled dot is a piece of gear — experience, skills, beyond the code, degree, and contact. Tap one to open it."},
+ {target:"#stage", h:"Start with the whiteboard", p:"The pulsing dot is 1 · Projects. Every dot is a piece of gear — experience, skills, beyond the code, degree, and contact. Tap one to open it."},
  {target:".mini-nav", h:"The numbered tour", p:"1 Projects, 2 Experience, 3 Skills, 4 Beyond the Code — pinned at the top the whole time, so you can always tell where you are."},
  {target:"#onepage-btn", h:"Recruiters, this way", p:"Short on time? The 60-second version has the whole story — experience, projects, skills, education, and contact — with no digging."},
  {target:"#tour-btn", h:"That’s the tour", p:"Hit the tour button in the lab any time to run it again. Now go check the loadout."}
